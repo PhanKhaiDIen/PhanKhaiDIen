@@ -2,50 +2,219 @@ name: Metrics
 on:
   schedule: [{ cron: "0 0 * * *" }] # mỗi ngày lúc 07:00 giờ Việt Nam
   workflow_dispatch:
-  push: { branches: [main, master] }
+  push: { branches: [main, master], paths: [".github/workflows/metrics.yml"] }
 
+# Mỗi bước tạo một ảnh assets/metrics/<tên>.svg; README ghép chúng thành bảng 2 cột.
+# Bước nào lỗi thì bước sau vẫn chạy (continue-on-error).
 jobs:
   metrics:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: lowlighter/metrics@latest
+      - name: Hồ sơ tổng quan
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
         with:
           token: ${{ secrets.METRICS_TOKEN }}
-          filename: assets/metrics.svg
-          template: classic
-          base: header, activity, community, repositories, metadata
+          filename: assets/metrics/base.svg
+          committer_message: "chore: update metrics (base) [skip ci]"
           config_timezone: Asia/Ho_Chi_Minh
-          config_display: large
           config_twemoji: yes
-          config_octicon: yes
+          base: header, activity, community, repositories, metadata
 
+      - name: Lịch commit 3D
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/isocalendar.svg
+          committer_message: "chore: update metrics (isocalendar) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
 
+      - name: Ngôn ngữ
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/languages.svg
+          committer_message: "chore: update metrics (languages) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
           plugin_languages: yes
-          plugin_languages_details: bytes-size, percentage
+          plugin_languages_indepth: yes
+          plugin_languages_details: bytes-size, percentage, lines
           plugin_languages_sections: most-used, recently-used
           plugin_languages_limit: 8
-          plugin_languages_skipped: cobie-project # ~5 MB Python làm lệch tỉ lệ; bỏ dòng này nếu muốn tính
+          plugin_languages_skipped: cobie-project
 
+      - name: Thói quen code
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/habits.svg
+          committer_message: "chore: update metrics (habits) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
           plugin_habits: yes
           plugin_habits_from: 200
           plugin_habits_days: 14
           plugin_habits_facts: yes
           plugin_habits_charts: yes
 
+      - name: Số dòng code
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/lines.svg
+          committer_message: "chore: update metrics (lines) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
           plugin_lines: yes
+          plugin_lines_sections: repositories, history
 
+      - name: Lượt sao
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/stargazers.svg
+          committer_message: "chore: update metrics (stargazers) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
+          plugin_stargazers: yes
+          plugin_stargazers_charts: yes
+          plugin_stargazers_charts_type: classic
+
+      - name: Thành tích
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/achievements.svg
+          committer_message: "chore: update metrics (achievements) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
           plugin_achievements: yes
           plugin_achievements_display: compact
-          plugin_achievements_threshold: C
+          plugin_achievements_threshold: X
 
+      - name: Đóng góp nổi bật
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/notable.svg
+          committer_message: "chore: update metrics (notable) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
+          plugin_notable: yes
+          plugin_notable_from: all
+          plugin_notable_types: commit, pull_request
+
+      - name: Hoạt động gần đây
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/activity.svg
+          committer_message: "chore: update metrics (activity) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
           plugin_activity: yes
-          plugin_activity_limit: 5
+          plugin_activity_limit: 6
           plugin_activity_days: 30
           plugin_activity_filter: all
 
+      - name: Repo nổi bật
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/repositories.svg
+          committer_message: "chore: update metrics (repositories) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
           plugin_repositories: yes
           plugin_repositories_featured: sign-language, go-xuyen-viet, Battery-Swap-Management, Virtual-Guitar-
+
+      - name: Chủ đề đã star
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/topics.svg
+          committer_message: "chore: update metrics (topics) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
+          plugin_topics: yes
+          plugin_topics_mode: icons
+          plugin_topics_limit: 24
+
+      - name: Repo mới star
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/stars.svg
+          committer_message: "chore: update metrics (stars) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
+          plugin_stars: yes
+          plugin_stars_limit: 4
+
+      - name: PageSpeed của FingSpell
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/pagespeed.svg
+          committer_message: "chore: update metrics (pagespeed) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
+          plugin_pagespeed: yes
+          plugin_pagespeed_url: https://fingsp3ll.vercel.app
+          plugin_pagespeed_detailed: yes
+
+      - name: Người theo dõi
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/people.svg
+          committer_message: "chore: update metrics (people) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
+          plugin_people: yes
+          plugin_people_types: followers, following
+
+      - name: Lịch commit toàn bộ
+        uses: lowlighter/metrics@latest
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: assets/metrics/calendar.svg
+          committer_message: "chore: update metrics (calendar) [skip ci]"
+          config_timezone: Asia/Ho_Chi_Minh
+          config_twemoji: yes
+          base: ""
+          plugin_calendar: yes
+          plugin_calendar_limit: 0
