@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="274" class="">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" class="">
     <defs>
         <style/>
     </defs>
     <style>@keyframes animation-gauge{0%{stroke-dasharray:0 329}}@keyframes animation-rainbow{0%,to{color:#7f00ff;fill:#7f00ff}14%{color:#a933ff;fill:#a933ff}29%{color:#007fff;fill:#007fff}43%{color:#00ff7f;fill:#00ff7f}57%{color:#ff0;fill:#ff0}71%{color:#ff7f00;fill:#ff7f00}86%{color:red;fill:red}}svg{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;font-size:14px;color:#777}h1,h2,h3{margin:8px 0 2px;padding:0;color:#0366d6}h1{font-size:20px;font-weight:700}h2,h3{font-weight:400}h1 svg,h2 svg,h3 svg{fill:currentColor}h2{font-size:16px}h3{font-size:14px}section&gt;.field{margin-left:5px;margin-right:5px}.field{display:flex;align-items:center;margin-bottom:2px;white-space:nowrap}.field svg{margin:0 8px;fill:#959da5;flex-shrink:0}.row{display:flex;flex-wrap:wrap}.row section{flex:1 1 0}.column{display:flex;flex-direction:column;align-items:center}#metrics-end,.fill-width{width:100%}svg.bar{margin:4px 0}.field.language{margin:0 8px;flex-grow:0}.field.language.details,.field.language.details small{display:flex;justify-content:space-between}.field.language.details small{color:#666;text-align:right}.field.language.details small&gt;*,.field.language.details&gt;*{flex:1 1 0}.field.language.details small&gt;:not(:last-child){margin-right:6px}footer{margin-top:8px;font-size:10px;font-style:italic;color:#666;text-align:right;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4px}code{background-color:#7777771f;display:inline-block;border-radius:6px;color:#777;padding:1px 5px;font-size:80%;font-family:SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace}:root{--color-calendar-graph-day-bg:#ebedf0;--color-calendar-graph-day-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L1-bg:#9be9a8;--color-calendar-graph-day-L2-bg:#40c463;--color-calendar-graph-day-L3-bg:#30a14e;--color-calendar-graph-day-L4-bg:#216e39;--color-calendar-halloween-graph-day-L1-bg:#ffee4a;--color-calendar-halloween-graph-day-L2-bg:#ffc501;--color-calendar-halloween-graph-day-L3-bg:#fe9600;--color-calendar-halloween-graph-day-L4-bg:#03001c;--color-calendar-winter-graph-day-L1-bg:#0a3069;--color-calendar-winter-graph-day-L2-bg:#0969da;--color-calendar-winter-graph-day-L3-bg:#54aeff;--color-calendar-winter-graph-day-L4-bg:#b6e3ff;--color-calendar-graph-day-L4-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L3-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L2-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L1-border:rgba(27,31,35,0.06)}</style>
-    <style>.items-wrapper{background:#f8f4ec;border:1px solid #e0d6c6;border-radius:8px;padding:2px 4px 8px;box-sizing:border-box} svg{color:#6e665a} h1,h2,h3{color:#b4462c !important;font-family:Georgia,serif !important} a{color:#b4462c !important} footer{color:#a99f8f}</style>
+    <style>.items-wrapper{background:#f7ecd0;border:4px solid #4a230a;border-radius:0;padding:2px 6px 8px;box-sizing:border-box} svg{color:#6b4a2b} h1,h2,h3{color:#c4561b !important} a{color:#27508f !important} footer{color:#9a7a55}</style>
     <foreignObject x="0" y="0" width="100%" height="100%">
         <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" class="items-wrapper">
             <section>
@@ -16,20 +16,20 @@
             </section>
             <section class="column">
                 <h3 class="field">Most used languages</h3>
-                <small>estimation from 79.7mb of code in 10035 edited files across 347 commits</small>
+                <small>estimation from 79.9mb of code in 10048 edited files across 348 commits</small>
                 <svg class="bar" xmlns="http://www.w3.org/2000/svg" width="460" height="8">
                     <mask id="languages-bar">
                         <rect x="0" y="0" width="460" height="8" fill="white" rx="5"/>
                     </mask>
                     <rect mask="url(#languages-bar)" x="0" y="0" width="0" height="8" fill="#d1d5da"/>
-                    <rect mask="url(#languages-bar)" x="0" y="0" width="376.3851039194057" height="8" fill="#f1e05a"/>
-                    <rect mask="url(#languages-bar)" x="376.3851039194057" y="0" width="36.11830527486552" height="8" fill="#3572A5"/>
-                    <rect mask="url(#languages-bar)" x="412.5034091942712" y="0" width="16.26548272891471" height="8" fill="#e34c26"/>
-                    <rect mask="url(#languages-bar)" x="428.76889192318595" y="0" width="14.470399273454433" height="8" fill="#663399"/>
-                    <rect mask="url(#languages-bar)" x="443.2392911966404" y="0" width="6.01730778483322" height="8" fill="#4F5D95"/>
-                    <rect mask="url(#languages-bar)" x="449.25659898147364" y="0" width="5.404838088294532" height="8" fill="#b07219"/>
-                    <rect mask="url(#languages-bar)" x="454.66143706976817" y="0" width="2.7281455984957756" height="8" fill="#ededed"/>
-                    <rect mask="url(#languages-bar)" x="457.3895826682639" y="0" width="2.6104173317361132" height="8" fill="#f34b7d"/>
+                    <rect mask="url(#languages-bar)" x="0" y="0" width="376.01334228104804" height="8" fill="#f1e05a"/>
+                    <rect mask="url(#languages-bar)" x="376.01334228104804" y="0" width="36.5369800620978" height="8" fill="#3572A5"/>
+                    <rect mask="url(#languages-bar)" x="412.5503223431458" y="0" width="16.24941704925573" height="8" fill="#e34c26"/>
+                    <rect mask="url(#languages-bar)" x="428.79973939240153" y="0" width="14.456106626679702" height="8" fill="#663399"/>
+                    <rect mask="url(#languages-bar)" x="443.2558460190813" y="0" width="6.011364392872972" height="8" fill="#4F5D95"/>
+                    <rect mask="url(#languages-bar)" x="449.26721041195424" y="0" width="5.399499642532893" height="8" fill="#b07219"/>
+                    <rect mask="url(#languages-bar)" x="454.66671005448706" y="0" width="2.7254509650822483" height="8" fill="#ededed"/>
+                    <rect mask="url(#languages-bar)" x="457.3921610195693" y="0" width="2.6078389804306603" height="8" fill="#f34b7d"/>
                 </svg>
                 <div class="row fill-width">
                     <section>
@@ -43,7 +43,7 @@
                             <small>
                                 <div>26.5k lines</div>
                                 <div>9.32 MB</div>
-                                <div>81.82%</div>
+                                <div>81.74%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -54,9 +54,9 @@
                                 Python
                             </div>
                             <small>
-                                <div>11.3k lines</div>
-                                <div>894 kB</div>
-                                <div>7.85%</div>
+                                <div>11.5k lines</div>
+                                <div>905 kB</div>
+                                <div>7.94%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -69,7 +69,7 @@
                             <small>
                                 <div>13.1k lines</div>
                                 <div>402 kB</div>
-                                <div>3.54%</div>
+                                <div>3.53%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -82,7 +82,7 @@
                             <small>
                                 <div>13.4k lines</div>
                                 <div>358 kB</div>
-                                <div>3.15%</div>
+                                <div>3.14%</div>
                             </small>
                         </div>
                         <div class="field language details">
