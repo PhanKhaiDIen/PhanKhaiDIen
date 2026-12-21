@@ -18,16 +18,13 @@ a webcam sign-language tutor, or a village that grows on your taskbar while you 
   </tr>
   <tr>
     <td align="center" valign="top" width="50%"><b>💡 Coding habits</b><br><br><img src="assets/metrics/habits.svg" alt="💡 Coding habits" /></td>
-    <td align="center" valign="top" width="50%"><b>👨‍💻 Lines of code</b><br><br><img src="assets/metrics/lines.svg" alt="👨‍💻 Lines of code" /></td>
+    <td align="center" valign="top" width="50%"><b>📰 Recent activity</b><br><br><img src="assets/metrics/activity.svg" alt="📰 Recent activity" /></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="50%"><b>📰 Recent activity</b><br><br><img src="assets/metrics/activity.svg" alt="📰 Recent activity" /></td>
     <td align="center" valign="top" width="50%"><b>📓 Featured repositories</b><br><br><img src="assets/metrics/repositories.svg" alt="📓 Featured repositories" /></td>
+    <td align="center" valign="top" width="50%"><b>🏆 Achievements</b><br><br><img src="assets/metrics/achievements.svg" alt="🏆 Achievements" /></td>
   </tr>
 </table>
-
-<b>🏆 Achievements</b><br><br>
-<img src="assets/metrics/achievements.svg" alt="Achievements" />
 
 <sub>Updated daily by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a></sub>
 

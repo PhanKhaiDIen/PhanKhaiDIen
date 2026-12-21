@@ -71,19 +71,6 @@ jobs:
           plugin_habits_facts: yes
           plugin_habits_charts: yes
 
-      - name: Số dòng code
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: assets/metrics/lines.svg
-          committer_message: "chore: update metrics (lines) [skip ci]"
-          config_timezone: Asia/Ho_Chi_Minh
-          config_twemoji: yes
-          base: ""
-          plugin_lines: yes
-          plugin_lines_sections: repositories, history
-
       - name: Thành tích
         uses: lowlighter/metrics@latest
         continue-on-error: true
@@ -125,4 +112,3 @@ jobs:
           base: ""
           plugin_repositories: yes
           plugin_repositories_featured: sign-language, go-xuyen-viet, Battery-Swap-Management, Virtual-Guitar-
-
