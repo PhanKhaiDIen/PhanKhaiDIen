@@ -8,6 +8,10 @@ on:
 # Bước nào lỗi thì bước sau vẫn chạy (continue-on-error).
 concurrency: { group: metrics, cancel-in-progress: true }
 
+env:
+  # Đổi màu metrics cho hợp tông mực-đỏ của README
+  METRICS_CSS: ".items-wrapper{background:#f8f4ec;border:1px solid #e0d6c6;border-radius:8px;padding:2px 4px 8px;box-sizing:border-box} svg{color:#6e665a} h1,h2,h3{color:#b4462c !important;font-family:Georgia,serif !important} a{color:#b4462c !important} footer{color:#a99f8f}"
+
 jobs:
   metrics:
     runs-on: ubuntu-latest
@@ -23,6 +27,7 @@ jobs:
           committer_message: "chore: update metrics (base) [skip ci]"
           config_timezone: Asia/Ho_Chi_Minh
           config_twemoji: yes
+          extras_css: ${{ env.METRICS_CSS }}
           base: header, activity, community, repositories, metadata
 
       - name: Lịch commit 3D
@@ -34,6 +39,7 @@ jobs:
           committer_message: "chore: update metrics (isocalendar) [skip ci]"
           config_timezone: Asia/Ho_Chi_Minh
           config_twemoji: yes
+          extras_css: ${{ env.METRICS_CSS }}
           base: ""
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
@@ -47,58 +53,14 @@ jobs:
           committer_message: "chore: update metrics (languages) [skip ci]"
           config_timezone: Asia/Ho_Chi_Minh
           config_twemoji: yes
+          extras_css: ${{ env.METRICS_CSS }}
           base: ""
           plugin_languages: yes
           plugin_languages_indepth: yes
           plugin_languages_details: bytes-size, percentage, lines
-          plugin_languages_sections: most-used, recently-used
+          plugin_languages_sections: most-used
           plugin_languages_limit: 8
           plugin_languages_skipped: cobie-project
-
-      - name: Thói quen code
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: assets/metrics/habits.svg
-          committer_message: "chore: update metrics (habits) [skip ci]"
-          config_timezone: Asia/Ho_Chi_Minh
-          config_twemoji: yes
-          base: ""
-          plugin_habits: yes
-          plugin_habits_from: 200
-          plugin_habits_days: 14
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
-
-      - name: Thành tích
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: assets/metrics/achievements.svg
-          committer_message: "chore: update metrics (achievements) [skip ci]"
-          config_timezone: Asia/Ho_Chi_Minh
-          config_twemoji: yes
-          base: ""
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: X
-
-      - name: Hoạt động gần đây
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: assets/metrics/activity.svg
-          committer_message: "chore: update metrics (activity) [skip ci]"
-          config_timezone: Asia/Ho_Chi_Minh
-          config_twemoji: yes
-          base: ""
-          plugin_activity: yes
-          plugin_activity_limit: 6
-          plugin_activity_days: 30
-          plugin_activity_filter: all
 
       - name: Repo nổi bật
         uses: lowlighter/metrics@latest
@@ -109,6 +71,7 @@ jobs:
           committer_message: "chore: update metrics (repositories) [skip ci]"
           config_timezone: Asia/Ho_Chi_Minh
           config_twemoji: yes
+          extras_css: ${{ env.METRICS_CSS }}
           base: ""
           plugin_repositories: yes
           plugin_repositories_featured: sign-language, go-xuyen-viet, Battery-Swap-Management, Virtual-Guitar-

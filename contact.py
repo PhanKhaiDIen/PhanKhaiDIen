@@ -67,8 +67,42 @@ def button(title, sub, style, kind):
     return svg(290, 66, body, css)
 
 
+def hero():
+    css = ("@keyframes in{from{opacity:0;transform:translateY(10px)}}.i{animation:in .8s ease-out both}"
+           "@keyframes k{50%{opacity:0}}.k{animation:k 1s step-end infinite}")
+    d = lambda i: f'class="i" style="animation-delay:{i * .1:.1f}s"'
+    lines = ["I make web apps, mobile apps and small odd things with cameras:",
+             "a webcam sign-language tutor, or a village that grows on your",
+             "taskbar while you type."]
+    body = (f'<rect width="880" height="250" rx="8" fill="{INK}"/>'
+            f'<text x="800" y="228" text-anchor="end" font-family="{SERIF}" font-size="230" font-style="italic" fill="none" stroke="{LINE}" stroke-width="1.5">dp</text>'
+            f'<g {d(0)}><text x="36" y="50" font-family="{MONO}" font-size="11.5" letter-spacing="2.5" fill="{RED}" font-weight="600">XIN CHÀO, TÔI LÀ</text></g>'
+            f'<g {d(1)}><text x="32" y="118" font-family="{SERIF}" font-size="64" fill="{CREAM}" letter-spacing="-1">Daniel Phan<tspan fill="#d9744f">.</tspan></text></g>'
+            f'<g {d(2)}><text x="36" y="154" font-family="{SERIF}" font-size="21" font-style="italic" fill="#d9744f">I build things you can click on.</text>'
+            f'<rect x="352" y="138" width="2" height="20" fill="#d9744f" class="k"/></g>'
+            + "".join(f'<g {d(3 + i)}><text x="36" y="{188 + i * 22}" font-family="{SERIF}" font-size="15.5" fill="{MUTED}">{escape(l)}</text></g>' for i, l in enumerate(lines)))
+    return svg(880, 250, body, css)
+
+
+def divider(left, right):
+    body = (f'<text x="2" y="26" font-family="{MONO}" font-size="11.5" letter-spacing="2.5" fill="{RED}" font-weight="600">{escape(left)}</text>'
+            f'<path d="M{len(left) * 9.4 + 18:.0f} 22H{878 - len(right) * 9.4 - 14:.0f}" stroke="#8b8478" stroke-dasharray="2 5"/>'
+            f'<text x="878" y="26" text-anchor="end" font-family="{MONO}" font-size="11.5" letter-spacing="2.5" fill="#8b8478">{escape(right)}</text>')
+    return svg(880, 40, body)
+
+
+def footer():
+    body = (f'<rect width="880" height="64" rx="8" fill="{INK}"/>'
+            f'<text x="32" y="40" font-family="{SERIF}" font-size="20" font-style="italic" fill="{CREAM}">Cảm ơn bạn đã ghé qua.</text>'
+            f'<text x="848" y="38" text-anchor="end" font-family="{MONO}" font-size="11.5" letter-spacing="1.5" fill="{MUTED}">github.com/PhanKhaiDIen</text>')
+    return svg(880, 64, body)
+
+
 out = Path(__file__).parent / "assets" / "contact"
 out.mkdir(parents=True, exist_ok=True)
+(out / "hero.svg").write_text(hero(), encoding="utf-8")
+(out / "divider-github.svg").write_text(divider("ON GITHUB", "UPDATED DAILY"), encoding="utf-8")
+(out / "footer.svg").write_text(footer(), encoding="utf-8")
 (out / "ticker.svg").write_text(ticker(), encoding="utf-8")
 (out / "cta.svg").write_text(cta(), encoding="utf-8")
 for f, *rest in BUTTONS:
