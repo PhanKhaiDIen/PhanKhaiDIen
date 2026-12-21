@@ -17,7 +17,7 @@ jobs:
           template: classic
           base: header, activity, community, repositories, metadata
           config_timezone: Asia/Ho_Chi_Minh
-          config_display: columns
+          config_display: large
           config_twemoji: yes
           config_octicon: yes
 
@@ -46,8 +46,6 @@ jobs:
           plugin_activity_limit: 5
           plugin_activity_days: 30
           plugin_activity_filter: all
-
-          plugin_followup: yes
 
           plugin_repositories: yes
           plugin_repositories_featured: sign-language, go-xuyen-viet, Battery-Swap-Management, Virtual-Guitar-
