@@ -9,10 +9,10 @@ from fontTools import subset
 
 ROOT = Path(__file__).parent
 TICKER = ["WEB & MOBILE", "REACT", "NODE.JS", "SPRING BOOT", "FLUTTER", "COMPUTER VISION", "PYTHON", "GAME DEV"]
-CTA = ("MY GAME", "Play Làng Gõ on itch.io", "https://ambitouskidco.itch.io/lang-go")
+CTA = ("PORTFOLIO", "Visit phankhaidien.github.io", "https://phankhaidien.github.io")
 BUTTONS = [  # file, title, sub, colour, icon
     ("linkedin", "LinkedIn", "in/điền-phan", "blue", "in"),
-    ("github", "GitHub", "@PhanKhaiDIen", "wood", "gh"),
+    ("langgo", "Làng Gõ", "my game on itch.io", "red", "house"),
     ("fingspell", "FingSpell", "live web demo", "green", "hand"),
 ]
 
@@ -194,16 +194,15 @@ def cta():
 def icon(kind, x, y):
     if kind == "in":
         return r(x + 8, y + 8, 4, 4, INK) + r(x + 8, y + 14, 4, 14, INK) + r(x + 16, y + 14, 4, 14, INK) + r(x + 20, y + 14, 6, 4, INK) + r(x + 26, y + 18, 4, 10, INK)
-    if kind == "gh":  # pixel cat head
-        return (r(x + 6, y + 6, 4, 4, INK) + r(x + 26, y + 6, 4, 4, INK) + r(x + 6, y + 10, 24, 14, INK) + r(x + 10, y + 24, 16, 4, INK)
-                + r(x + 12, y + 14, 4, 4, CREAM) + r(x + 20, y + 14, 4, 4, CREAM) + r(x + 14, y + 28, 4, 4, INK))
+    if kind == "house":
+        return r(x + 16, y + 6, 6, 4, INK) + r(x + 10, y + 10, 18, 4, INK) + r(x + 4, y + 14, 30, 4, INK) + r(x + 8, y + 18, 22, 14, INK) + r(x + 16, y + 24, 6, 8, CREAM)
     # open hand
     return (r(x + 8, y + 6, 4, 14, INK) + r(x + 14, y + 4, 4, 16, INK) + r(x + 20, y + 6, 4, 14, INK) + r(x + 26, y + 10, 4, 12, INK)
             + r(x + 4, y + 16, 4, 6, INK) + r(x + 8, y + 18, 22, 10, INK) + r(x + 12, y + 28, 14, 4, INK))
 
 
 def button(title, sub, colour, kind):
-    fill, light, dark = {"blue": (BLUE, "#5d8fe0", BLUE_D), "wood": (WOOD, WOOD_L, WOOD_D), "green": (GRASS_D, GRASS, "#3f7f2a")}[colour]
+    fill, light, dark = {"blue": (BLUE, "#5d8fe0", BLUE_D), "red": (RED, "#ef6a4f", "#a8321c"), "green": (GRASS_D, GRASS, "#3f7f2a")}[colour]
     v = Svg(290, 80)
     v.css.append("@keyframes n{0%,60%,100%{transform:translate(0,0)}80%{transform:translate(4px,0)}}.n{animation:n 1.6s steps(3) infinite}")
     v.add(panel(2, 2, 280, 70, fill, light, dark))
